@@ -121,4 +121,4 @@ In fact, the above multiple hits example is to set the options as following.
 
 ---
 
-[Next](./event.md)
+[Next](./event)

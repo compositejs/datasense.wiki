@@ -144,4 +144,4 @@ value.sendNotify("This is a notification.");
 
 ---
 
-[Back home](../README.md)
+[Back home](./)

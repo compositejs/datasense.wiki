@@ -56,7 +56,7 @@ value.validator = newValue => !!newValue;
 
 ## 添加事件
 
-You can add an event listener which will be raised after the value is changed. And you can get the listener controller introduced by [event](./shijian.md).
+You can add an event listener which will be raised after the value is changed. And you can get the listener controller introduced by [event](./shijian).
 
 ```typescript
 // Add event listener on changed.
@@ -168,4 +168,4 @@ value.sendNotify("这是另一条通知。");
 
 ---
 
-[下一页](./shuxingjihe.md)
+[下一页](./shuxingjihe)

@@ -45,7 +45,7 @@ console.info(`The name is ${props.getProp("name")}.`);
 
 ## 直接引入JS文件
 
-你可以将[打包JS脚本文件](./dist/index.js)下载到本地，并通过`script`标签插入到你的页面中。然后，可以通过`DataSense`命名空间来进行访问。如下示例。
+你可以将[打包JS脚本文件](https://raw.githubusercontent.com/compositejs/datasense/master/dist/index.js)下载到本地，并通过`script`标签插入到你的页面中。然后，可以通过`DataSense`命名空间来进行访问。如下示例。
 
 ```typescript
 const { PropsController } = DataSense;
@@ -57,4 +57,4 @@ console.info(`The name is ${props.getProp("name")}.`);
 
 ---
 
-[下一页](./renwu.md)
+[下一页](./renwu)
