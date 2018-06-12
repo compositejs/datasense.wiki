@@ -12,7 +12,7 @@ npm install datasense
 
 And you can also insert the JavaScript bundled file by script tag into your web page directly.
 
-[Click here](./en/installation.md) to read more.
+[Click here](./installation.md) to read more.
 
 ## Features
 
@@ -20,11 +20,11 @@ DataSense provides lots of powerful low-level APIs for the management of observa
 
 Following are the key features that you can click to read more. The samples are written by Type Script by default in these documents.
 
-- [Task](./en/task.md) - A way to control how process a given handler including debounce, throttle, multiple hits, etc.
-- [Event](./en/event.md) - A place to add event listeners and raise events with additional information and utilities supports, such as the one the tasks provided.
-- [Value](./en/value.md) - The controller and observable for a variable so that you can access it and subscribe its changing.
-- [Props](./en/props.md) - The controller and observable for a set of variables with keys. They are like the property of an object. You can access and observe them.
+- [Task](./task.md) - A way to control how process a given handler including debounce, throttle, multiple hits, etc.
+- [Event](./event.md) - A place to add event listeners and raise events with additional information and utilities supports, such as the one the tasks provided.
+- [Value](./value.md) - The controller and observable for a variable so that you can access it and subscribe its changing.
+- [Props](./props.md) - The controller and observable for a set of variables with keys. They are like the property of an object. You can access and observe them.
 
 ## Readme in other languages
 
-- [简体中文](./Hans)
+- [简体中文](./shuoming.md)
