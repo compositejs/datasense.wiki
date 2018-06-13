@@ -46,23 +46,23 @@ task.process();
 
 这个方法可以接收一个传参。这个参数会被作为所添加的函数的第一个入参传入。
 
-## 误触和延迟
+## 函数节流和去抖
 
-You can process a function in throttle mode as following way.
+以下示例演示了函数节流的设置。
 
 ```typescript
 let task = HitTask.throttle(() => {
-    // Do something here.
+    // 此处放置业务逻辑……
 }, 10000, true);
 ```
 
-This will prepare a task to process where you want to call. The 2nd argument is to set a time span to avoid the later processing. And the 3rd argument is used to declare this task is just for preparing so that it will not process immediately. To process it manually, just do like below.
+这只是准备了一个任务对象，里面的函数并没执行，除非不传第3个参数或传`false`。这里面，第1个参数为所需执行的函数；第2个参数为节流时长。如果要执行该任务，可以按下述方法调用，调用后，该任务会自动根据节流设置来决定是否实际触发里面的函数。
 
 ```typescript
 task.process();
 ```
 
-In fact, the above debounce example is to set the options as following.
+实际上，该辅助方法等同于在`HitTask`中设置类似以下选项。
 
 ```json
 {
@@ -71,21 +71,21 @@ In fact, the above debounce example is to set the options as following.
 }
 ```
 
-Debounce is similar.
+函数去抖也类似。
 
 
 ```typescript
 let task = HitTask.debounce(() => {
-    // Do something here.
+    // 此处放置业务逻辑……
 }, 500, true);
 
-// Call.
+// 在需要的地方调用。
 task.process();
 ```
 
-The 2nd argument is a time span to delay to process. The 3rd argument is to stop processing immediately.
+其中第2个参数为延迟时长，其余参数与函数节流一致。
 
-In fact, the above debounce example is to set the options as following.
+实际上，该辅助方法等同于在`HitTask`中设置类似以下选项。
 
 ```json
 {
@@ -96,20 +96,20 @@ In fact, the above debounce example is to set the options as following.
 
 ## 暴击事件
 
-Sometimes you may need respond some events for mulitple hits such as double click for 2 hits in short, you can use multiple hits task.
+有时我们需要获取短时间内多次触发的事件，并在指定次数时才执行指定函数，如双击即为短时间触发中的第2次才实际执行。
 
 ```typescript
 let task = HitTask.multiHit(() => {
     // Do something here.
 }, 2, 2, 200, true);
 
-// Call.
+// 在需要的地方调用。
 task.process();
 ```
 
-The 2nd argument is to set the minimum hits count to respond and the 3rd is the maximum. The 4th argument is a time span to reset the hit counter. The 5th argument is to stop processing immediately.
+第2个参数和第3个参数分别是最小和最大触发次数，只有满足该条件才会真正执行里面的函数；第4个参数是算作连击的最大间隔，即两次触发超过该间隔后，后面触发的次数会重新计算。第5个参数为是否仅为准备。
 
-In fact, the above multiple hits example is to set the options as following.
+实际上，该辅助方法等同于在`HitTask`中设置类似以下选项。
 
 ```json
 {
@@ -117,6 +117,34 @@ In fact, the above multiple hits example is to set the options as following.
     "minCount": 2,
     "maxCount": 2
 }
+```
+
+## 计划任务
+
+你可以创建一个能够周期性执行指定函数的任务。
+
+```typescript
+let scheduler = HitTask.schedule(info => {
+    // Do something here.
+}, 6000);
+
+// 立即开始执行，并会于随后周期型执行。
+scheduler.start();
+
+// 暂停。
+scheduler.pause();
+
+// 恢复。
+scheduler.resume();
+
+// 在指定周期后启动，并会于随后周期型执行。
+scheduler.start(true);
+
+// 立即执行，并且忽略周期性规则。
+scheduler.process();
+
+// 停止。
+scheduler.stop();
 ```
 
 ---

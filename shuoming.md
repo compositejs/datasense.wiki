@@ -7,7 +7,7 @@
 通过执行以下命令，可以从 npm 来安装。
 
 ```
-npm install datasense
+npm i datasense
 ```
 
 另外，你也可以直接下载打包后的JS脚本文件，并插入你的网页中，来进行使用。

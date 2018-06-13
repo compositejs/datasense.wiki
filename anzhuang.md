@@ -5,7 +5,7 @@
 请在控制台/命令提示符中，转入你所在的项目目录，并执行以下命令。
 
 ```
-npm install datasense
+npm i datasense
 ```
 
 然后引入需要使用的功能。如下示例。
@@ -30,7 +30,7 @@ import * as DataSense from 'datasense';
 请先在控制台/命令提示符中，转入你所在的项目目录，并执行以下命令。
 
 ```
-npm install datasense
+npm i datasense
 ```
 
 然后引入模块。如下示例。

@@ -56,7 +56,7 @@ value.validator = newValue => !!newValue;
 
 ## 添加事件
 
-You can add an event listener which will be raised after the value is changed. And you can get the listener controller introduced by [event](./shijian).
+你可以为此添加事件，例如值内容修改后的事件。这些事件包括一些[事件](./shijian)中介绍的增强功能。
 
 ```typescript
 // Add event listener on changed.
@@ -65,7 +65,7 @@ value.onChanged((ev, listenerController) => {
 });
 ```
 
-The above is after the value has been changed. You can also add an event listener before the value is changed and get an observable to set a callback called for changed succeeded or failure.
+以上示例是关于值变更后的事件。你也可以在正式变更前获得事件支持，如下所示。
 
 ``` typescript
 // Add event listener when changing.
@@ -84,13 +84,13 @@ value.onChanging(ev => {
 });
 ```
 
-It may be failed to set if you set a validation and the new value is invalid. You can call `onChangeFailed` method to add the event listener for this case just like the way to call `onChanged` for value changed.
+如果设置有验证器，那么有可能会存在值设置失败的情况，此时可以调用`onChangeFailed`方法来监听对应的事件。
 
-Readonly properties `changed`, `changing` and `changeFailed` are the event observable instances.
+你也可以通过访问`changed`、`changing`和`changeFailed`属性来获得这些事件的相关操作，它们都是事件观察者模型。
 
 ## 订阅
 
-If you just want to subscribe the value changes, see following way.
+如果你只是想简单地订阅值的改动，可以参考以下示例。
 
 ``` typescript
 // Subscribe new value.
@@ -99,7 +99,7 @@ value.subscribe(newValue => {
 });
 ```
 
-The result of this method has a `dispose` function to unsubscribe.
+它将返回一个包含`dispose`方法的结果，该方法用于取消订阅。
 
 ## 预设动作
 
@@ -120,9 +120,9 @@ console.info(props.get()); // "Morning! Afternoon!"
 
 ## 创建观察者模型
 
-You can create an observable instance of this. You can only get value, add event listeners or subscribe this instance but you cannot set value except request sending so that you can transfer this instance to other places for usages and do not worry about the value will be changed unexpected.
+你可以创建一个观察者模型。该模型只能被读取、监听、订阅、收发广播和接受通知，而不能直接操作里面的内容，但可以通过发送动作请求来执行预定的动作。基于此特性，该实例适用于传递给其它模块使用，而不用担心这些模块会对数据内容进行非预期的篡改。
 
-The observable instance is disposable. All event listeners added and subscriptions on it will be disposed when you dispose this instance.
+观察者模型会自动收集从中创建的事件和订阅，从而在该模型被销毁时，自动取消这些事件和订阅。
 
 ```typescript
 let valueObs = value.createObservable();
@@ -132,13 +132,13 @@ valueObs.onChanged(ev => {});
 valueObs.dispose();
 ```
 
-And if you want to create an instance with above functionalities and the `set` functions, you can create following.
+如果你希望拥有除订阅者模型的功能外，还要有设置、发送通知、注册预设动作等功能，可创建一个控制器的副本。
 
 ```typescript
 let valueClient = value.createClient();
 ```
 
-Both `ValueClient` and `ValueObservable` can create their observable instance, too.
+类型`ValueClient`和`ValueObservable`都可以创建源自其自身的观察者模型。
 
 ## 广播和通知
 

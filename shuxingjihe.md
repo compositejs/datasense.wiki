@@ -61,7 +61,9 @@ props.onPropsChanged(ev => {
 
 ## 获取数据模型
 
-You can get all property keys by calling `getKeys` method. And you can get a copy of this into an object. This object has no binding relationship with the original instance so that there is no change in original instance if you set a property in this object. Following is an example.
+你可以通过`getKeys`方法获取所有的属性名。
+
+你还可以创建一个包含所有属性的数据模型副本，该副本与控制器没有任何绑定关联，可用于以普通对象的形式去访问其中的各属性。如下所示。
 
 ```typescript
 let modelCopy = props.copyModel();
@@ -69,7 +71,7 @@ modelCopy.name = "Kingcean";
 console.info(`You may still see Lily here - ${props.getProp("name")}.`)
 ```
 
-But you can get proxy by `proxy` property which has two-way bingding with the original instance.
+你也可以通过`proxy`属性，获得该数据模型副本，但该副本中各属性与控制器中各属性保持有双向绑定的关系，可以像访问普通对象的方式去读取和设置该副本中的各属性，包括添加属性。
 
 ## 预设动作
 
@@ -93,7 +95,7 @@ console.info(props.getProp("height") + "cm"); // 170cm
 
 ## 创建观察者模型
 
-And of course, you can create an observable instance without setter. It includes observable, event listeners registry, request sender and broadcast sender.
+当然，你也可以由此创建一个观察者模型，方便发送至其它模块中使用。该模型只包含读取、监听、订阅、收发广播和接受通知功能。
 
 ```typescript
 let propsObs = props.createObservable();
@@ -103,15 +105,15 @@ propsObs.onPropChanged("name", ev => {});
 propsObs.dispose();
 ```
 
-And if you want to create an instance with above functionalities and the `set` functions, you can create following.
+如果你希望拥有除订阅者模型的功能外，还要有设置、发送通知、注册预设动作等功能，可创建一个控制器的副本。
 
 ```typescript
 let propsClient = props.createClient();
 ```
 
-Both `PropsClient` and `PropsObservable` can create their observable instance, too.
+类型`PropsClient`和`PropsObservable`都可以创建源自其自身的观察者模型。
 
-And you can also get the property observable or property client.
+除此之外，你可以可以针对其中属性来创建其观察者模型或控制器副本。
 
 ```typescript
 let nameObs = props.createPropObservable("name");
