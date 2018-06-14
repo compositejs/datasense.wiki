@@ -125,7 +125,7 @@ task.process();
 
 ```typescript
 let scheduler = HitTask.schedule(info => {
-    // Do something here.
+    // 此处放置业务逻辑……
 }, 6000);
 
 // 立即开始执行，并会于随后周期型执行。

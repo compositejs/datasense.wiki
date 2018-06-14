@@ -59,7 +59,7 @@ value.validator = newValue => !!newValue;
 你可以为此添加事件，例如值内容修改后的事件。这些事件包括一些[事件](./shijian)中介绍的增强功能。
 
 ```typescript
-// Add event listener on changed.
+// 添加一个事件，其会在值修改成功后触发。
 value.onChanged((ev, listenerController) => {
     console.info(`The new value of ${listenerController.key} is ${ev.value} and old value is ${ev.oldValue}, it changes ${listenerController.count} times.`);
 });
@@ -68,18 +68,18 @@ value.onChanged((ev, listenerController) => {
 以上示例是关于值变更后的事件。你也可以在正式变更前获得事件支持，如下所示。
 
 ``` typescript
-// Add event listener when changing.
+// 添加一个事件，其会在值准备修改时触发。
 value.onChanging(ev => {
-    console.info(`Change to ${ev.valueRequest}.`);
+    console.info(`计划更改为${ev.valueRequest}。`);
 
-    // And we can set a callback when done.
+    // 你可以在其中设置修改成功后的回调。
     ev.observable.onResolved(newValue => {
-        console.info(`New value is ${newValue}`);
+        console.info(`新值是${newValue}。`);
     });
 
-    // And also for failure.
-    ev.observable.onRejected(newValue => {
-        console.info(`New value is ${newValue}`);
+    // 以及若失败了的回调。
+    ev.observable.onRejected(err => {
+        console.error("出错啦！", err);
     });
 });
 ```
@@ -93,7 +93,7 @@ value.onChanging(ev => {
 如果你只是想简单地订阅值的改动，可以参考以下示例。
 
 ``` typescript
-// Subscribe new value.
+// 订阅值的变动。
 value.subscribe(newValue => {
     console.info(`The new value is ${newValue}.`);
 });
@@ -128,7 +128,7 @@ console.info(props.get()); // "Morning! Afternoon!"
 let valueObs = value.createObservable();
 valueObs.onChanged(ev => {});
 
-// All event listeners and subscriptions will be diposed if dispose this instance.
+// 所有在该观察者模型上注册的事件和添加的订阅都会一并销毁。
 valueObs.dispose();
 ```
 
@@ -165,6 +165,38 @@ valueObs.onNotifyReceived(ev => {
 });
 value.sendNotify("这是另一条通知。");
 ```
+
+## 绑定
+
+你也可以让当前控制器监听其它观察者模型，当被绑定的观察者模型中的内容更新，当前控制器中的内容也会同步更新，如下示例。
+
+```typescript
+// 另一个控制器/观察者模型。
+let value2 = new ValueController();
+value2.set("初始值");
+
+// 单向绑定。 value2 -> value
+value.observe(value2);
+console.info(value.get()); // 会输出"初始值"。
+```
+
+如果你在绑定后，对当前控制器进行值的设置，那么，
+
+- 当前值被成功改变；
+- 监听的那个观察者模型不受影响；
+- 当监听的那个观察者对象的值被改动，或者你像如下所示去强制同步，则会再次用监听的那个观察者模型的最新的值去覆盖当前的值。
+
+```typescript
+value.syncFromObserved();
+```
+
+以上是单向数据绑定，如果你想在两个控制器间创建双向数据绑定，可以让它们相互监听对方。
+
+```typescript
+value2.observe(value);
+```
+
+如果需要停止监听，直接调用`stopObserving`成员方法即可。
 
 ---
 

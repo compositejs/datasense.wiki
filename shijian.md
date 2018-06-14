@@ -49,7 +49,7 @@ events.on("click", (ev, listenerController) => {
 });
 ```
 
-属性`invalid`可用于指定执行多少次后即销毁该事件，也可通过指定一个函数并通过返回`true`或`false`来决定是否销毁。你也可以配合使用`invalidForNextTime`属性来控制是否需要等该次事件执行完后才销毁。除此之外，你还可以通过该对象来实现诸如函数节流、函数去抖、暴击等模式，详见[任务](./renwu)。
+属性`invalid`可用于指定执行多少次后即销毁该事件，也可通过指定一个函数并通过返回`true`或`false`来决定是否销毁。你也可以配合使用`invalidForNextTime`属性来控制是否需要等该次事件执行完后才销毁。除此之外，你还可以通过该对象来实现诸如函数节流、函数去抖、暴击等模式，其对应各属性与[任务](./renwu)中的设置参数一致。
 
 方法`on`会返回一个对象，其中包括了一些属性和方法，例如`dispose`方法用于销毁该事件。
 
@@ -66,13 +66,13 @@ events.fire("click", "Test only");
 ```typescript
 events.fire("click", "Test only", "Hello!");
 
-// You can get the message by this way,
+// 你可以如此获取消息字符串，
 events.on("click", (ev, listenerController) => {
     console.info(listenerController.message);
 });
 ```
 
-实际上，你还可以传入更多细节，包括一个标识发起者来源的字符串`source`属性，以及用于传入更多内容的`data`属性，原消息字符串可以用`message`属性。
+实际上，你还可以传入更多细节，包括一个标识发起者来源的字符串`source`属性，以及用于传入更多内容的`data`属性，原消息字符串放置于`message`属性中。
 
 ```typescript
 events.fire("click", "Test only", {
@@ -87,7 +87,7 @@ events.fire("click", "Test only", {
 
 ## 订阅
 
-订阅可以以一种非常简单的方式来获取事件的发送通知。
+通过订阅，可以以一种非常简单的方式来获取事件的发送通知。
 
 ```typescript
 events.subscribe("click", ev => {
@@ -135,6 +135,20 @@ clickEvent.on((ev, listenerController) => {
     console.info(`Clicked ${listenerController.count} times!`, ev);
 })
 ```
+
+## 从 DOM 中创建事件
+
+当然，你可以从 DOM 中创建事件。
+
+```typescript
+let element = document.getByElement("#someone");
+let obs = EventObservable.createForElement(element, "click");
+obs.on(ev => {
+    // 此处放置业务逻辑……
+});
+```
+
+此处的`obs`对象即点击事件的观察者模型实例，你可以利用里面的所有特性。
 
 ---
 
