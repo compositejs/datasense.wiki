@@ -29,6 +29,7 @@ import { ValueController } from 'datasense';
 
 ``` typescript
 // Create a value controller.
+// 以下示例通过 Type Script 语法指定值必须为字符串型。
 let value = new ValueController<string>();
 ```
 
@@ -47,10 +48,11 @@ console.info(value.get());
 你还可以添加转换器和验证器，来使得其值始终符合预期。以下为一组示例。
 
 ```typescript
-// 强行转换所设置的值为字符串。
+// 以下示例为强行转换所设置的值为字符串。
 value.formatter = newValue => (newValue || "").toString();
 
-// 确保值不能为空。
+// 以下示例确保值不能为空。
+// 如果对值的设置不满足以下条件，该次值设置会被回滚/取消。
 value.validator = newValue => !!newValue;
 ```
 
@@ -61,7 +63,7 @@ value.validator = newValue => !!newValue;
 ```typescript
 // 添加一个事件，其会在值修改成功后触发。
 value.onChanged((ev, listenerController) => {
-    console.info(`The new value of ${listenerController.key} is ${ev.value} and old value is ${ev.oldValue}, it changes ${listenerController.count} times.`);
+    console.info(`新值是${ev.value}，旧值是${ev.oldValue}，共被改过${listenerController.count}次。`);
 });
 ```
 
@@ -106,16 +108,16 @@ value.subscribe(newValue => {
 你可以预设一些动作。动作通常可以用于预定义一些标准行为，如按照某种形式来修改值的内容。
 
 ```typescript
-props.registerRequestHandler("append", (acc, data) => {
-    props.set(props.get() + data);
+value.registerRequestHandler("append", (acc, data) => {
+    value.set(value.get() + data);
 });
 ```
 
 这样，只需发送动作请求，即可直接执行这些动作。
 
 ```typescript
-props.sendRequest("append", " Afternoon!");
-console.info(props.get()); // "Morning! Afternoon!"
+value.sendRequest("append", " Afternoon!");
+console.info(value.get()); // "Morning! Afternoon!"
 ```
 
 ## 创建观察者模型
