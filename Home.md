@@ -10,7 +10,7 @@ You can install this by [npm](https://www.npmjs.com/package/datasense).
 npm i datasense
 ```
 
-And you can also insert the [JavaScript bundled file](https://raw.githubusercontent.com/compositejs/datasense/master/dist/index.js) by script tag into your web page directly.
+And you can also insert the [JavaScript bundled file](https://github.com/compositejs/datasense/raw/master/dist/index.js) by script tag into your web page directly.
 
 [Click here](./installation) to read more.
 
