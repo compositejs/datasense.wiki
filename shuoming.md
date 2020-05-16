@@ -10,7 +10,7 @@
 npm i datasense
 ```
 
-另外，你也可以直接下载打包后的[JS脚本文件](https://raw.githubusercontent.com/compositejs/datasense/master/dist/index.js)，并插入你的网页中，来进行使用。
+另外，你也可以直接[下载打包后的JS脚本文件](https://unpkg.com/datasense/dist/index.js)，并插入你的网页中，来进行使用。
 
 具体安装和引用方法，请[点击此处](./anzhuang)来进行了解。
 
