@@ -38,3 +38,7 @@ gulp
 ```sh
 npm test
 ```
+
+## 许可
+
+本项目基于 [MIT 许可](https://github.com/compositejs/datasense/blob/master/LICENSE)授权，欢迎使用。你也可以根据需要 clone 或 folk 本仓库。
