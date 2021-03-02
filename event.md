@@ -79,7 +79,7 @@ And you can also send further information such as the sender source in string fo
 events.fire("click", "Test only", {
     source: "Somewhere",
     message: "Hello!",
-    data: {
+    addition: {
         name: "abc",
         value: "defg"
     }
